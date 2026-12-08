@@ -80,24 +80,4 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 
-  const form=document.querySelector('#contactForm');
-  const status=document.querySelector('#formStatus');
-  if(form){
-    form.addEventListener('submit',async event=>{
-      event.preventDefault();
-      if(status)status.textContent='Sending…';
-      try{
-        const response=await fetch(form.action,{
-          method:'POST',
-          body:new FormData(form),
-          headers:{'Accept':'application/json'}
-        });
-        if(!response.ok)throw new Error('Submission failed');
-        form.reset();
-        if(status)status.textContent='Sent — thank you. I’ll get back to you soon.';
-      }catch(error){
-        if(status)status.textContent='The form could not send right now. Please email me directly instead.';
-      }
-    });
-  }
 });
