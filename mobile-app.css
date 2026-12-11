@@ -1,38 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Anybody:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
-
 /* Mobile-only iPhone-style portfolio home screen. Desktop styles are untouched. */
 .mobile-launcher,.mobile-app-subheader{display:none}
 
 @media (max-width:700px){
  html{scroll-behavior:smooth;scroll-padding-top:76px}
- body.home-page{min-height:100svh;margin:0;overflow-x:hidden;background:#38271f;color:#fffaf3;font-family:'Atkinson Hyperlegible',Arial,sans-serif}
+ body.home-page{min-height:100svh;margin:0;overflow-x:hidden;background:#38271f;color:#fffaf3;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif}
  body.home-page:before{display:none}
  .home-page>.topbar,.home-page>main,.home-page>.footer{display:none!important}
  .mobile-launcher{position:relative;isolation:isolate;display:flex;min-height:100svh;flex-direction:column;gap:0;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 10px) 18px calc(env(safe-area-inset-bottom,0px) + 8px);background:#38271f;color:#fffaf3}
  .mobile-wallpaper{position:absolute;z-index:-3;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:53% 18%}
  .mobile-wallpaper-shade{position:absolute;z-index:-2;inset:0;background:linear-gradient(180deg,rgba(17,20,17,.24) 0%,rgba(25,19,15,.16) 30%,rgba(22,17,14,.52) 62%,rgba(19,15,12,.78) 100%),linear-gradient(90deg,rgba(25,17,13,.35),transparent 72%)}
- .mobile-status{position:relative;display:flex;flex:0 0 30px;align-items:center;justify-content:space-between;height:30px;padding:0 6px;color:#fffaf3;font:700 14px/1 'Atkinson Hyperlegible',Arial,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.25)}
+ .mobile-status{position:relative;display:flex;flex:0 0 30px;align-items:center;justify-content:space-between;height:30px;padding:0 6px;color:#fffaf3;font:700 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.25)}
  .mobile-status-time{font-variant-numeric:tabular-nums}
  .mobile-dynamic-island{position:absolute;top:1px;left:50%;width:88px;height:25px;transform:translateX(-50%);border-radius:30px;background:#171512}
  .mobile-status-icons{display:flex;width:52px;align-items:center}
  .mobile-status-icons svg{width:52px;height:20px}
  .mobile-notes-widget{position:relative;width:min(82%,320px);margin-top:clamp(36px,6vh,64px);padding:13px 15px 14px;border:1px solid rgba(255,255,255,.68);border-radius:17px;background:rgba(255,249,237,.93);box-shadow:0 12px 35px rgba(0,0,0,.18);color:#30271f;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
- .mobile-notes-topline{display:flex;align-items:center;gap:7px;padding-bottom:10px;border-bottom:1px solid rgba(88,65,44,.12);color:#7d6b58;font:700 10px/1 'Atkinson Hyperlegible',Arial,sans-serif}
+ .mobile-notes-topline{display:flex;align-items:center;gap:7px;padding-bottom:10px;border-bottom:1px solid rgba(88,65,44,.12);color:#7d6b58;font:700 10px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif}
  .mobile-notes-app-icon{display:grid;width:20px;height:20px;place-items:center;border-radius:5px;background:#f5c84d;color:#59411b}
  .mobile-notes-app-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .mobile-notes-dots{margin-left:auto;letter-spacing:2px;color:#a8947f}
- .mobile-notes-eyebrow{margin:11px 0 4px;color:#a47a4c;font:700 8px/1.3 'Atkinson Hyperlegible',Arial,sans-serif;letter-spacing:.13em}
- .mobile-notes-widget h1{margin:0 0 6px;color:#2d261f;font:800 clamp(22px,6vw,27px)/1.05 'Anybody',Arial,sans-serif;letter-spacing:-.055em}
- .mobile-notes-roles{margin:0;color:#4c4135;font:700 11px/1.45 'Atkinson Hyperlegible',Arial,sans-serif}
+ .mobile-notes-eyebrow{margin:11px 0 4px;color:#a47a4c;font:700 8px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;letter-spacing:.13em}
+ .mobile-notes-widget h1{margin:0 0 6px;color:#2d261f;font:800 clamp(22px,6vw,27px)/1.05 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;letter-spacing:-.055em}
+ .mobile-notes-roles{margin:0;color:#4c4135;font:700 11px/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif}
  .mobile-notes-roles span{color:#ce7d32}
- .mobile-notes-copy{margin:9px 0 0;padding-top:8px;border-top:1px solid rgba(88,65,44,.12);color:#7b6855;font:400 10px/1.4 'Atkinson Hyperlegible',Arial,sans-serif}
+ .mobile-notes-copy{margin:9px 0 0;padding-top:8px;border-top:1px solid rgba(88,65,44,.12);color:#7b6855;font:400 10px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif}
  .mobile-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 12px;width:min(100%,300px);margin:auto auto 20px;padding:0 8px;justify-items:center}
  .mobile-app-link{display:flex;min-width:0;min-height:77px;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;color:#fffaf3;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
  .mobile-app-link:focus-visible,.mobile-dock a:focus-visible,.mobile-app-back:focus-visible{outline:3px solid #fffaf3;outline-offset:4px;border-radius:14px}
  .mobile-app-icon{display:grid;width:52px;height:52px;place-items:center;border:1px solid rgba(255,255,255,.32);border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.18);transition:transform 150ms ease}
  .mobile-app-link:active .mobile-app-icon{transform:scale(.92)}
  .mobile-app-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
- .mobile-app-link>span:last-child{max-width:100%;font:700 10px/1.15 'Atkinson Hyperlegible',Arial,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.72)}
+ .mobile-app-link>span:last-child{max-width:100%;font:700 10px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.72)}
  .app-about{background:linear-gradient(145deg,#ffead8,#f4bd95);color:#57321f}
  .app-experience{background:linear-gradient(145deg,#fff0c4,#f4bc52);color:#56381c}
  .app-skills{background:linear-gradient(145deg,#fff9ed,#e6ddc9);color:#34402e}
@@ -45,7 +43,7 @@
  .mobile-mail-icon{background:linear-gradient(155deg,#67c8ff,#007aff);color:#fff}
  .mobile-linkedin-icon{background:#0a66c2;color:#fff;font:800 30px/1 Arial,sans-serif;letter-spacing:-2px}
  .mobile-contact-icon{background:linear-gradient(145deg,#fffaf0,#d8e2e9);color:#41607b}
- .mobile-dock a>span:last-child{font:700 10px/1.15 'Atkinson Hyperlegible',Arial,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+ .mobile-dock a>span:last-child{font:700 10px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7)}
  .mobile-home-indicator{display:flex;flex:0 0 7px;align-items:center;justify-content:center;height:7px}
  .mobile-home-indicator span{display:block;width:104px;height:4px;border-radius:10px;background:#fffaf3;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 
@@ -53,9 +51,9 @@
  .interior-page .topbar{position:sticky;top:0;left:auto;z-index:100;display:flex;width:100%;height:58px;padding:0 18px;transform:none;border:0;border-bottom:1px solid rgba(84,48,31,.12);border-radius:0;background:#fff4e7;box-shadow:0 4px 18px rgba(67,39,24,.06);backdrop-filter:none}
  .interior-page .topbar>.brand,.interior-page .topbar>.menu,.interior-page .topbar>nav{display:none!important}
  .mobile-app-subheader{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px}
- .mobile-app-back{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:#57311f;font:700 12px/1 'Atkinson Hyperlegible',Arial,sans-serif;text-decoration:none}
+ .mobile-app-back{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:#57311f;font:700 12px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-decoration:none}
  .mobile-app-back span:first-child{color:#e75e1c;font:400 31px/1 Arial,sans-serif}
- .mobile-app-page-title{overflow:hidden;max-width:55%;color:#51301f;font:700 14px/1.2 'Anybody',Arial,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+ .mobile-app-page-title{overflow:hidden;max-width:55%;color:#51301f;font:700 14px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-overflow:ellipsis;white-space:nowrap}
  .interior-page main{padding-top:0}
  .interior-page .wrap{width:calc(100% - 36px)}
  .interior-page .page-hero{padding:38px 0 27px}
