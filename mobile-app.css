@@ -38,7 +38,7 @@
  .app-skills{background:linear-gradient(145deg,#fff9ed,#e6ddc9);color:#34402e}
  .app-onboarding{background:linear-gradient(145deg,#e8f2d9,#a6c78c);color:#26492f}
  .app-work{background:linear-gradient(145deg,#416b51,#183c2a);color:#fffaf3}
- .mobile-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,300px);margin:0 auto 10px;padding:9px 14px 7px;border:1px solid rgba(255,255,255,.28);border-radius:25px;background:rgba(245,238,226,.25);box-shadow:0 12px 35px rgba(0,0,0,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ .mobile-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,300px);margin:0 auto 72px;padding:9px 14px 7px;border:1px solid rgba(255,255,255,.28);border-radius:25px;background:rgba(245,238,226,.25);box-shadow:0 12px 35px rgba(0,0,0,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
  .mobile-dock a{display:flex;min-width:44px;min-height:64px;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fffaf3;text-decoration:none;-webkit-tap-highlight-color:transparent}
  .mobile-dock-icon{display:grid;width:48px;height:48px;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
  .mobile-dock-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
