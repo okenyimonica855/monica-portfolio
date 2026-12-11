@@ -100,4 +100,125 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
     });
   }
+
+  // Portfolio analytics: activated after the owner adds a GA4 Measurement ID.
+  const GA4_MEASUREMENT_ID = 'YOUR_GA_MEASUREMENT_ID';
+  const GA4_CONSENT_KEY = 'monicaPortfolioAnalyticsConsent';
+  let analyticsAllowed = false;
+
+  function loadGoogleAnalytics(){
+    if (!/^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID) || window.__monicaGaLoaded) return;
+    window.__monicaGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_MEASUREMENT_ID);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_MEASUREMENT_ID);
+    document.head.appendChild(tag);
+  }
+
+  function portfolioAnalyticsEvent(name, params){
+    if (analyticsAllowed && typeof window.gtag === 'function') {
+      window.gtag('event', name, params || {});
+    }
+  }
+
+  function showAnalyticsConsent(){
+    if (!/^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID)) return;
+    let savedChoice = null;
+    try { savedChoice = localStorage.getItem(GA4_CONSENT_KEY); } catch(error) {}
+    if (savedChoice === 'granted') {
+      analyticsAllowed = true;
+      loadGoogleAnalytics();
+      return;
+    }
+    if (savedChoice === 'denied') return;
+
+    const banner = document.createElement('aside');
+    banner.className = 'analytics-consent-banner';
+    banner.setAttribute('aria-label','Analytics preferences');
+    banner.innerHTML = '<strong>Analytics preferences</strong><p>I use Google Analytics to understand how visitors explore this portfolio, including which projects and videos are viewed. You can allow or decline analytics.</p><div class="analytics-consent-actions"><button type="button" data-analytics-choice="granted">Allow analytics</button><button type="button" data-analytics-choice="denied">Not now</button></div>';
+    banner.addEventListener('click',event=>{
+      const button = event.target.closest('[data-analytics-choice]');
+      if (!button) return;
+      const choice = button.dataset.analyticsChoice;
+      try { localStorage.setItem(GA4_CONSENT_KEY,choice); } catch(error) {}
+      banner.remove();
+      if (choice === 'granted') {
+        analyticsAllowed = true;
+        loadGoogleAnalytics();
+      }
+    });
+    document.body.appendChild(banner);
+  }
+
+  showAnalyticsConsent();
+
+  document.querySelectorAll('video[data-portfolio-video]').forEach(video=>{
+    const type = video.dataset.portfolioVideo;
+    const title = video.dataset.gaTitle || document.title;
+    let started = false;
+    let previewEngaged = false;
+    const milestones = new Set();
+
+    video.addEventListener('playing',()=>{
+      if (!started) {
+        started = true;
+        portfolioAnalyticsEvent(type === 'preview' ? 'portfolio_video_preview_start' : 'portfolio_video_start',{
+          video_title:title,
+          video_type:type
+        });
+      }
+    });
+
+    video.addEventListener('timeupdate',()=>{
+      if (type === 'preview') {
+        if (!previewEngaged && video.currentTime >= 5) {
+          previewEngaged = true;
+          portfolioAnalyticsEvent('portfolio_video_preview_engaged',{video_title:title,seconds_watched:5});
+        }
+        return;
+      }
+      if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+      const percent = Math.floor((video.currentTime / video.duration) * 100);
+      [25,50,75,90].forEach(mark=>{
+        if (percent >= mark && !milestones.has(mark)) {
+          milestones.add(mark);
+          portfolioAnalyticsEvent('portfolio_video_progress',{
+            video_title:title,
+            percent_complete:mark,
+            video_duration_seconds:Math.round(video.duration)
+          });
+        }
+      });
+    });
+
+    video.addEventListener('ended',()=>{
+      portfolioAnalyticsEvent(type === 'preview' ? 'portfolio_video_preview_complete' : 'portfolio_video_complete',{
+        video_title:title,
+        video_duration_seconds:Number.isFinite(video.duration) ? Math.round(video.duration) : undefined
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-ga-walkthrough-link]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      portfolioAnalyticsEvent('portfolio_walkthrough_open',{link_url:link.href});
+    });
+  });
+
+  // Run the short silent homepage preview only while it is in view.
+  const preview = document.querySelector('.walkthrough-preview-link video');
+  if (preview && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const previewObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting) preview.play().catch(()=>{});
+        else preview.pause();
+      });
+    },{threshold:0.45});
+    previewObserver.observe(preview);
+  }
+
 });
