@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       [25,50,75,90].forEach(mark=>{
         if (percent >= mark && !milestones.has(mark)) {
           milestones.add(mark);
-          portfolioAnalyticsEvent('portfolio_video_progress',{
+          portfolioAnalyticsEvent('portfolio_video_' + mark + '_percent',{
             video_title:title,
             percent_complete:mark,
             video_duration_seconds:Math.round(video.duration)
