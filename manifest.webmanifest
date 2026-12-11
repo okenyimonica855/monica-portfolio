@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Monica Okenyi — Customer Success",
+  "short_name": "Monica",
+  "description": "Customer Success, Customer Experience and Customer Onboarding portfolio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#38271f",
+  "theme_color": "#38271f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "monica-portrait.jpg",
+      "type": "image/jpeg",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}
