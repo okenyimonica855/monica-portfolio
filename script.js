@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   // Portfolio analytics: activated after the owner adds a GA4 Measurement ID.
-  const GA4_MEASUREMENT_ID = 'YOUR_GA_MEASUREMENT_ID';
+  const GA4_MEASUREMENT_ID = 'G-9LBHKLBF66';
   const GA4_CONSENT_KEY = 'monicaPortfolioAnalyticsConsent';
   let analyticsAllowed = false;
 
