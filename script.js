@@ -208,4 +208,22 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // Video previews are click-to-play with sound; nothing starts automatically.
 
+
+  // Mobile portfolio: app-style wayfinding on interior pages.
+  const mobilePageLabels = {
+    'about.html':'About','experience.html':'Experience','skills.html':'Skills',
+    'work.html':'My Work','contact.html':'Contact','nubian-skin.html':'Nubian Skin',
+    'nova-health.html':'Nova Health','onboarding-walkthrough.html':'Customer Onboarding'
+  };
+  if (!document.body.classList.contains('home-page')) {
+    const interiorHeader = document.querySelector('.topbar');
+    const mobilePageName = mobilePageLabels[currentPage] || 'Portfolio';
+    if (interiorHeader && !interiorHeader.querySelector('.mobile-app-subheader')) {
+      const mobileSubheader = document.createElement('div');
+      mobileSubheader.className = 'mobile-app-subheader';
+      mobileSubheader.innerHTML = '<a class="mobile-app-back" href="index.html" aria-label="Back to portfolio home screen"><span aria-hidden="true">‹</span><span>Home screen</span></a><span class="mobile-app-page-title">' + mobilePageName + '</span>';
+      interiorHeader.appendChild(mobileSubheader);
+    }
+  }
+
 });
