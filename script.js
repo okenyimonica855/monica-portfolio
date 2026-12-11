@@ -174,19 +174,16 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
 
     video.addEventListener('timeupdate',()=>{
-      if (type === 'preview') {
-        if (!previewEngaged && video.currentTime >= 5) {
-          previewEngaged = true;
-          portfolioAnalyticsEvent('portfolio_video_preview_engaged',{video_title:title,seconds_watched:5});
-        }
-        return;
-      }
       if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+      if (type === 'preview' && !previewEngaged && video.currentTime >= 5) {
+        previewEngaged = true;
+        portfolioAnalyticsEvent('portfolio_video_preview_engaged',{video_title:title,seconds_watched:5});
+      }
       const percent = Math.floor((video.currentTime / video.duration) * 100);
       [25,50,75,90].forEach(mark=>{
         if (percent >= mark && !milestones.has(mark)) {
           milestones.add(mark);
-          portfolioAnalyticsEvent('portfolio_video_' + mark + '_percent',{
+          portfolioAnalyticsEvent(type === 'preview' ? 'portfolio_video_preview_' + mark + '_percent' : 'portfolio_video_' + mark + '_percent',{
             video_title:title,
             percent_complete:mark,
             video_duration_seconds:Math.round(video.duration)
@@ -209,16 +206,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 
-  // Run the short silent homepage preview only while it is in view.
-  const preview = document.querySelector('.walkthrough-preview-link video');
-  if (preview && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const previewObserver = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if (entry.isIntersecting) preview.play().catch(()=>{});
-        else preview.pause();
-      });
-    },{threshold:0.45});
-    previewObserver.observe(preview);
-  }
+  // Video previews are click-to-play with sound; nothing starts automatically.
 
 });
